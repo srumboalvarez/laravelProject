@@ -20,6 +20,8 @@ class GeneralSeeder extends Seeder
         $users = User::factory()->count(10)->create();
         $clients = Client::factory()->count(10)->create();
 
+        $desenvolupadors = $users->where('rol', RolsEnum::DESENVOLUPADOR);
+
         $gestors_id = $users->where('rol', RolsEnum::GESTOR)->pluck('id');
         $clients_id = $clients->pluck('id');
 
@@ -29,6 +31,19 @@ class GeneralSeeder extends Seeder
             $projecte->client_id = $clients_id->random();
             $projecte->gestor_id = $gestors_id->random();
             $projecte->save();
+        }
+
+        foreach ($projectes as $projecte) {
+            if($desenvolupadors->isEmpty()) {
+                continue;
+            }
+
+            $desenvolupadors_ids = $desenvolupadors
+                ->random(min(3, $desenvolupadors->count()))
+                ->pluck('id')
+                ->toArray();
+
+            $projecte->desenvolupadors()->attach($desenvolupadors_ids);
         }
     }
 }
