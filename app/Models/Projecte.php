@@ -3,10 +3,15 @@
 namespace App\Models;
 
 use App\EstatsEnum;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Projecte extends Model
 {
+    use HasFactory;
+    protected $table = 'projectes';
     protected $fillable = [
         'client_id',
         'gestor_id',
@@ -31,7 +36,8 @@ class Projecte extends Model
         return $this->belongsTo(User::class, 'gestor_id');
     }
     // Relacio N:M entre Projecte - User[desenvolupador]
-    public function desenvolupadors(){
+    public function desenvolupadors(): BelongsToMany
+    {
         return $this->belongsToMany(User::class)->withTimestamps();
     }
 

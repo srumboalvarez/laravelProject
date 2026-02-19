@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\RolsEnum;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -28,6 +29,8 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'rol' => $this->faker->randomElement(RolsEnum::cases())->value,
+            'tarifa_hora' => $this->faker->randomFloat(2,0,999999),
             'remember_token' => Str::random(10),
         ];
     }
