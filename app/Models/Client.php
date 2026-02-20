@@ -15,12 +15,19 @@ class Client extends Model
         'cif',
         'email_contacte',
         'telefon',
-        'direccio',
-        'actiu'
+        'direccio'
     ];
 
     // Relacio 1:N entre Client - Projecte
     public function projectes(){
         return $this->hasMany(Projecte::class);
+    }
+
+    public function numero_projectes(){
+        return $this->projectes()->count();
+    }
+
+    public function esta_actiu(){
+        return $this->actiu;
     }
 }

@@ -34,7 +34,6 @@
     <button type="submit">Filtrar</button>
 </form>
 
-{{-- Taula del enunciado --}}
 <table border="1">
     <thead>
     <tr>
@@ -67,7 +66,6 @@
     </tbody>
 </table>
 
-{{-- Paginació --}}
 {{ $projectes->appends(request()->query())->links() }}
 </body>
 </html>

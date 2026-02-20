@@ -17,8 +17,8 @@ class GeneralSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::factory()->count(10)->create();
-        $clients = Client::factory()->count(10)->create();
+        $users = User::factory()->count(20)->create();
+        $clients = Client::factory()->count(20)->create();
 
         $desenvolupadors = $users->where('rol', RolsEnum::DESENVOLUPADOR);
 

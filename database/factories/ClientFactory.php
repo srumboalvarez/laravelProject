@@ -22,7 +22,7 @@ class ClientFactory extends Factory
             'email_contacte' => $this->faker->unique()->safeEmail(),
             'telefon' => $this->faker->phoneNumber(),
             'direccio' => $this->faker->address(),
-            'actiu' => true,
+            'actiu' => $this->faker->boolean(70),
         ];
     }
 }
