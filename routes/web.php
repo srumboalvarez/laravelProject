@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
+
 // CLIENTS
 Route::get('clients/index', [ClientController::class, 'index'])->name('clients.index');
 Route::get('clients/create', [ClientController::class, 'create'])->name('clients.create');

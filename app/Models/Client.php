@@ -15,7 +15,8 @@ class Client extends Model
         'cif',
         'email_contacte',
         'telefon',
-        'direccio'
+        'direccio',
+        'actiu'
     ];
 
     // Relacio 1:N entre Client - Projecte

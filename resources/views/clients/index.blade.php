@@ -1,10 +1,7 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Llistat de Clients</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="m-5">
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+@extends('layouts.app')
+@section('content')
+<div class="m-5">
 <h1>Llistat de Clients</h1>
 
 <a href="{{ route('clients.create') }}" class="btn btn-primary">Crear Client</a>
@@ -39,5 +36,6 @@
     @endforeach
     </tbody>
 </table>
-</body>
+</div>
+@endsection
 </html>

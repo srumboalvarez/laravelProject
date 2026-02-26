@@ -45,7 +45,7 @@ class GeneralSeeder extends Seeder
             );
         }
 
-//        // 5) Assignar Clients a usuaris
+        // 5) Assignar Clients a usuaris
         foreach ($usersClients as $usersClient) {
             $usersClient->client_id = $clients->random()->id;
             $usersClient->save();

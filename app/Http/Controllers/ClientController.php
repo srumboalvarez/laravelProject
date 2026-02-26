@@ -17,7 +17,7 @@ class ClientController extends Controller
 
     // CREAR CLIENT
     public function create(){
-        return view('clients.create');
+        return view('clients.form');
     }
 
     // GUARDAR CLIENT
@@ -28,6 +28,8 @@ class ClientController extends Controller
             'email_contacte' => ['required', 'email', 'max:255'],
             'telefon' => ['nullable', 'string'],
             'direccio' => ['nullable', 'string'],
+            'actiu' => ['nullable', 'boolean']
+
         ]);
 
         Client::create($validated);
@@ -43,19 +45,20 @@ class ClientController extends Controller
     }
 
     public function edit(Client $client){
-        return view('clients.edit', compact('client'));
+        return view('clients.form', compact('client'));
     }
 
     public function update(Request $request, Client $client){
         $validated = $request->validate([
             'nom' => ['required', 'string', 'max:255'],
-            'cif' => ['required', 'string', 'max:255', 'unique:clients,cif'],
+            'cif' => ['required', 'string', 'max:255'],
             'email_contacte' => ['required', 'email'],
             'telefon' => ['nullable', 'string'],
             'direccio' => ['nullable', 'string'],
-            'actiu' => ['required', 'boolean'],
+            'actiu' => ['nullable'],
         ]);
 
+        $validated['actiu'] = $request->has('actiu');
         $client->update($validated);
 
         return redirect()->route('clients.index');
