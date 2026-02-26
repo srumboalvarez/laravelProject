@@ -17,33 +17,34 @@ class GeneralSeeder extends Seeder
      */
     public function run(): void
     {
-        $users = User::factory()->count(20)->create();
-        $clients = Client::factory()->count(20)->create();
+        // 1) Pool d'usuaris
+       $gestors = User::factory()->gestor()->count(3)->create();
+       $devs = User::factory()->desenvolupador()->count(8)->create();
 
-        $desenvolupadors = $users->where('rol', RolsEnum::DESENVOLUPADOR);
+       // 2) Clients
+        $clients = Client::factory()->count(4)->create();
 
-        $gestors_id = $users->where('rol', RolsEnum::GESTOR)->pluck('id');
-        $clients_id = $clients->pluck('id');
+        // 3) Projectes (assignant client i gestor aleatoris)
+        $projectes = Projecte::factory()
+            ->count(10)
+            ->make()
+            ->each(function ($p) use ($clients, $gestors) {
+                $p->client_id = $clients->random()->id;
+                $p->gestor_id = $gestors->random()->id;
+                $p->save();
+            });
 
-        $projectes  = Projecte::factory()->count(10)->make();
-
+        // 4) Equips: assignar 2-4 devs aleatoris a cada projecte (pivot projecte_user)
         foreach ($projectes as $projecte) {
-            $projecte->client_id = $clients_id->random();
-            $projecte->gestor_id = $gestors_id->random();
-            $projecte->save();
+            $projecte->desenvolupadors()->attach(
+                $devs->random(rand(2, 4))->pluck('id')->all()
+            );
         }
 
-        foreach ($projectes as $projecte) {
-            if($desenvolupadors->isEmpty()) {
-                continue;
-            }
-
-            $desenvolupadors_ids = $desenvolupadors
-                ->random(min(3, $desenvolupadors->count()))
-                ->pluck('id')
-                ->toArray();
-
-            $projecte->desenvolupadors()->attach($desenvolupadors_ids);
+        // 5) Assignar Clients a usuaris
+        foreach ($clients as $client) {
+            $client->client_id = $clients->random()->id;
+            $client->save();
         }
     }
 }

@@ -39,8 +39,8 @@ return new class extends Migration
             $table->date('data_fi_prevista')->nullable();
             $table->date('data_fi_real')->nullable();
 
-            $table->integer('pressupost_hores_estimades')->unsigned();
-            $table->decimal('pressupost_hores_reals', 10, 2)->default(0);
+            $table->integer('pressupost_hores_estimades')->unsigned()->nullable();
+            $table->decimal('pressupost_hores_reals', 10, 2)->default(0)->nullable();
 
             $table->timestamps();
         });

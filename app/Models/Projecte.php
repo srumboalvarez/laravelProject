@@ -25,7 +25,7 @@ class Projecte extends Model
     ];
 
     protected $guarded = ['codi_projecte'];
-    protected $casts = ['estat' => EstatsEnum::class];
+    protected $casts = ['estat' => EstatsEnum::class, 'data_inici' => 'date:Y-m-d'];
 
     // Relacio N:1 entre Projecte - Client
     public function client(){
@@ -38,12 +38,19 @@ class Projecte extends Model
     // Relacio N:M entre Projecte - User[desenvolupador]
     public function desenvolupadors(): BelongsToMany
     {
-        return $this->belongsToMany(User::class)->withTimestamps();
+        return $this->belongsToMany(User::class, 'projecte_user')->withTimestamps();
     }
 
-    protected static function booted(){
+    protected static function booted()
+    {
         static::created(function($projecte){
-            $year = date('Y');
+            $year = $projecte->data_inici->year;
+
+            if($projecte->data_fi_prevista){
+                $diesProj = $projecte->data_inici->diffInDays($projecte->data_fi_prevista);
+                $projecte->pressupost_hores_estimades = $diesProj*5;
+            }
+
             $projecte->codi_projecte = 'PROJ-' . $year . str_pad($projecte->id, 3, '0', STR_PAD_LEFT);
             $projecte->save();
         });

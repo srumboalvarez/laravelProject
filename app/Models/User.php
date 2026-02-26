@@ -25,7 +25,8 @@ class User extends Authenticatable
         'email',
         'password',
         'rol',
-        'tarifa_hora'
+        'tarifa_hora',
+        'client_id'
     ];
 
     /**
@@ -54,13 +55,17 @@ class User extends Authenticatable
 
     // Relacio 1:N entre User[gestor] - Projecte
     public function projectesGestionats(){
-        return $this->hasMany(Projecte::class);
+        return $this->hasMany(Projecte::class, 'gestor_id');
     }
 
     // Relacio N:N entre User[desenvolupador] - Projecte
     public function projectesDesenvolupats(){
-        return $this->belongsToMany(Projecte::class)->withTimestamps();
+        return $this->belongsToMany(Projecte::class, 'projecte_user')->withTimestamps();
     }
 
-
+    // Relacio N:1 entre User[client] - Client
+    public function usuarisClients()
+    {
+        return $this->hasOne(Client::class, 'client_id');
+    }
 }

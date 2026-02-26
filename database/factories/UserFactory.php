@@ -3,9 +3,11 @@
 namespace Database\Factories;
 
 use App\RolsEnum;
+use Faker\Factory as FakerFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
@@ -24,14 +26,20 @@ class UserFactory extends Factory
      */
     public function definition(): array
     {
+        // Això ens omplirà els camps en castellà
+        $faker_es = FakerFactory::create('es_ES');
+
+        $nom = $faker_es->name();
+        $slug = Str::slug($nom, '');
+
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
+            'name' => $nom,
+            'email' => $slug . '@' . $faker_es->freeEmailDomain(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
-            'rol' => $this->faker->randomElement(RolsEnum::cases())->value,
-            'tarifa_hora' => $this->faker->randomFloat(2,0,999999),
             'remember_token' => Str::random(10),
+            'rol' => $this->faker->randomElement(RolsEnum::cases()),
+            'tarifa_hora' => null,
         ];
     }
 
@@ -44,4 +52,20 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function desenvolupador(): static
+    {
+        return $this->state(fn () => [
+            'rol' => RolsEnum::DESENVOLUPADOR,
+            'tarifa_hora' => $this->faker->randomFloat(2, 20, 90),
+        ]);
+    }
+    public function gestor(): static
+    {
+        return $this->state(fn () => [
+            'rol' => RolsEnum::GESTOR,
+            'tarifa_hora' => null,
+        ]);
+    }
+
 }

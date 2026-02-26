@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 
 class ProjecteController extends Controller
 {
+
+    // LLISTA PROJECTES
     public function index(){
         // 1. Creamos un Query Builder limpio
         $query = Projecte::query();
@@ -31,5 +33,30 @@ class ProjecteController extends Controller
         $estats = collect(EstatsEnum::cases());
 
         return view('projectes.index', compact('projectes', 'clients', 'estats'));
+    }
+
+    // DETALL PROJECTE
+    public function show(Projecte $projecte){
+        $projecte->load('client', 'gestor');
+        return view('projectes.show', compact('projecte'));
+    }
+
+    // GUARDAR PROJECTE
+    public function store(Request $request){
+        $validated = $request->validate([
+            'client_id' => ['required', 'exists:clients,id'],
+            'gestor_id' => ['required', 'exists:gestors,id'],
+            'nom' => ['required', 'string' ,'max:255'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'data_inici' => ['nullable', 'date', 'before_or_equal:data_inicio'],
+            'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
+            'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
+            'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
+            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        Projecte::create($validated);
+
+        return redirect()->route('projectes.index');
     }
 }

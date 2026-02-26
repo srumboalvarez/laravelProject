@@ -37,7 +37,7 @@ class ClientController extends Controller
 
     public function show(Client $client){
 
-        $client->load('projectes');
+        $client->with('projectes');
 
         return view('clients.show', compact('client'));
     }

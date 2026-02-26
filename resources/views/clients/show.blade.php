@@ -28,14 +28,20 @@
             <th>Codi</th>
             <th>Nom</th>
             <th>Estat</th>
+            <th>Data Inici</th>
+            <th>Data fi prevista</th>
+            <th>Data fi real</th>
         </tr>
         </thead>
         <tbody>
-        @foreach($client->projectes() as $projecte)
+        @foreach($client->projectes as $projecte)
             <tr>
-                <td>{{ $projecte->codi }}</td>
+                <td>{{ $projecte->codi_projecte }}</td>
                 <td>{{ $projecte->nom }}</td>
                 <td>{{ $projecte->estat }}</td>
+                <td>{{ $projecte->data_inici }}</td>
+                <td>{{ $projecte->data_fi_prevista }}</td>
+                <td>{{ $projecte->data_fi_real }}</td>
             </tr>
         @endforeach
         </tbody>
