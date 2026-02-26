@@ -43,11 +43,22 @@ class ClientController extends Controller
     }
 
     public function edit(Client $client){
-
+        return view('clients.edit', compact('client'));
     }
 
     public function update(Request $request, Client $client){
+        $validated = $request->validate([
+            'nom' => ['required', 'string', 'max:255'],
+            'cif' => ['required', 'string', 'max:255', 'unique:clients,cif'],
+            'email_contacte' => ['required', 'email'],
+            'telefon' => ['nullable', 'string'],
+            'direccio' => ['nullable', 'string'],
+            'actiu' => ['required', 'boolean'],
+        ]);
 
+        $client->update($validated);
+
+        return redirect()->route('clients.index');
     }
 
     public function projectes(Client $client)

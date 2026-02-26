@@ -7,14 +7,18 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('welcome');
 });
-
+// CLIENTS
 Route::get('clients/index', [ClientController::class, 'index'])->name('clients.index');
 Route::get('clients/create', [ClientController::class, 'create'])->name('clients.create');
 Route::post('clients', [ClientController::class, 'store'])->name('clients.store');
 Route::get('clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+Route::get('clients/edit/{client}', [ClientController::class, 'edit'])->name('clients.edit');
+Route::put('clients/update/{client}', [ClientController::class, 'update'])->name('clients.update');
 
+// PROJECTES
 Route::get('projectes/index', [ProjecteController::class, 'index'])->name('projectes.index');
 Route::get('projectes/{projecte}', [ProjecteController::class, 'show'])->name('projectes.show');
-Auth::routes();
 
+
+Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

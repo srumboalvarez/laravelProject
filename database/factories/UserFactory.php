@@ -68,4 +68,15 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function client(): static{
+        return $this->state(fn () => [
+            'rol' => RolsEnum::CLIENT,
+        ]);
+    }
+
+    public function admin(): static{
+        return $this->state(fn () => [
+            'rol' => RolsEnum::ADMIN,
+        ]);
+    }
 }

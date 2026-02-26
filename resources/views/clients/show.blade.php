@@ -52,5 +52,6 @@
 @endif
 <br>
 <a href="{{ route('clients.index') }}">← Tornar</a>
+<a href="{{ route('clients.edit', $client) }}">Editar</a>
 </body>
 </html>
