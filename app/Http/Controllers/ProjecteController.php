@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use App\EstatsEnum;
 use App\Models\Client;
 use App\Models\Projecte;
+use App\Models\User;
+use App\RolsEnum;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProjecteController extends Controller
 {
@@ -25,18 +28,22 @@ class ProjecteController extends Controller
     // CREAR PROJECTE
     public function create(){
         $clients = Client::where('actiu', true)->get();
-        return view('projectes.form', compact('clients'));
+        $gestors = User::where('rol', RolsEnum::GESTOR)->get();
+        return view('projectes.form', compact('clients', 'gestors'));
     }
 
     // GUARDAR PROJECTE
     public function store(Request $request){
         $validated = $request->validate([
             'client_id' => ['required', 'exists:clients,id'],
+            'gestor_id' => ['nullable', 'exists:users,id'],
             'nom' => ['required', 'string' ,'max:255'],
             'descripcio' => ['nullable', 'string', 'max:255'],
             'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
             'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
+            'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
             'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
+            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
         ]);
 
         Projecte::create($validated);
@@ -46,11 +53,26 @@ class ProjecteController extends Controller
 
     public function edit(Projecte $projecte){
         $clients = Client::where('actiu', true)->get();
+        $gestors = User::where('rol', RolsEnum::GESTOR)->get();
 
-        return view('projectes.form', compact('projecte', 'clients'));
+        return view('projectes.form', compact('projecte', 'clients', 'gestors'));
     }
 
     public function update(Request $request, Projecte $projecte){
+        $validated = $request->validate([
+            'client_id' => ['required', 'exists:clients,id'],
+            'gestor_id' => ['nullable', 'exists:users,id'],
+            'nom' => ['required', 'string' ,'max:255'],
+            'descripcio' => ['nullable', 'string', 'max:255'],
+            'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
+            'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
+            'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
+            'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
+            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
+        ]);
+
+        $projecte->update($validated);
+        return redirect()->route('projectes.index');
 
     }
 }

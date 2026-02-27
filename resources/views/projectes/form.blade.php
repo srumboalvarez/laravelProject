@@ -26,6 +26,17 @@
                                 </select>
                             </div>
                             <div class="mb-3">
+                                <label class="form-label">Gestor</label>
+                                <select name="gestor_id" class="form-select">
+                                    <option value="-- Selecciona un gestor --">-- Selecciona un gestor --</option>
+                                    @foreach($gestors as $gestor)
+                                        <option value="{{ $gestor->id }}" {{ (int) old('gestor_id', $projecte->gestor_id ?? 0) === $gestor->id ? 'selected' : '' }}>
+                                            {{ $gestor->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="mb-3">
                                 <label class="form-label">Nom</label>
                                 <input name="nom" type="text" class="form-control"
                                        value="{{ old('nom', $projecte->nom ?? '') }}">
