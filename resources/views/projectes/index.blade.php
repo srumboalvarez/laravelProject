@@ -3,7 +3,8 @@
 
 @section('content')
     <div class="m-5">
-        <h1>Llistat de Projectes</h1>
+        <a href="{{ route('projectes.create') }}" class="btn btn-primary">Crear Projecte</a>
+        <h1 class="my-4">Llistat de Projectes</h1>
 
         <table class="table table-striped text-center w">
             <thead>

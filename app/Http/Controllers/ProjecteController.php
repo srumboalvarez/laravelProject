@@ -22,18 +22,21 @@ class ProjecteController extends Controller
         return view('projectes.show', compact('projecte'));
     }
 
+    // CREAR PROJECTE
+    public function create(){
+        $clients = Client::where('actiu', true)->get();
+        return view('projectes.form', compact('clients'));
+    }
+
     // GUARDAR PROJECTE
     public function store(Request $request){
         $validated = $request->validate([
             'client_id' => ['required', 'exists:clients,id'],
-            'gestor_id' => ['required', 'exists:gestors,id'],
             'nom' => ['required', 'string' ,'max:255'],
-            'description' => ['nullable', 'string', 'max:255'],
-            'data_inici' => ['nullable', 'date', 'before_or_equal:data_inicio'],
+            'descripcio' => ['nullable', 'string', 'max:255'],
+            'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
             'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
-            'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
             'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
-            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
         ]);
 
         Projecte::create($validated);
@@ -42,7 +45,9 @@ class ProjecteController extends Controller
     }
 
     public function edit(Projecte $projecte){
+        $clients = Client::where('actiu', true)->get();
 
+        return view('projectes.form', compact('projecte', 'clients'));
     }
 
     public function update(Request $request, Projecte $projecte){

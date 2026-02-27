@@ -6,7 +6,9 @@
             <div class="col-md-7">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h4 class="mb-4 text-center">Crear/Editar Client</h4>
+                        <h4 class="mb-4 text-center">
+                            {{ isset($client) ? 'Editar Client' : 'Crear Client'}}
+                        </h4>
                         <form method="POST" action="{{ isset($client) ? route('clients.update', $client) : route('clients.store') }}">
                             @csrf
                             @if(isset($client))

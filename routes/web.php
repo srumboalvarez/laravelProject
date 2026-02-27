@@ -18,6 +18,8 @@ Route::put('clients/update/{client}', [ClientController::class, 'update'])->name
 
 // PROJECTES
 Route::get('projectes/index', [ProjecteController::class, 'index'])->name('projectes.index');
+Route::get('projectes/create', [ProjecteController::class, 'create'])->name('projectes.create');
+Route::post('projectes', [ProjecteController::class, 'store'])->name('projectes.store');
 Route::get('projectes/{projecte}', [ProjecteController::class, 'show'])->name('projectes.show');
 Route::get('projectes/edit/{projecte}', [ProjecteController::class, 'edit'])->name('projectes.edit');
 Route::put('projectes/update/{projecte}', [ProjecteController::class, 'update'])->name('projectes.update');
