@@ -1,22 +1,61 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{ $projecte->nom }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="m-5">
-<h1>Projecte: {{ $projecte->nom }}</h1>
+@extends('layouts.app')
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+@section('content')
+    <div class="m-5">
+        <h1>Projecte: {{ $projecte->nom }}</h1>
 
-<div>
-    <a href="{{ route('clients.show') }}"></a><strong>Client: </strong>{{ $projecte->client_id }}<br>
-    <strong>Gestor: </strong>{{ $projecte->gestor_id }}<br>
-    <strong>Descripcio: </strong>{{ $projecte->descripcio }}<br>
-    <strong>Data Inici: </strong>{{ $projecte->data_inici }}<br>
-    <strong>Data de fi prevista: </strong>{{ $projecte->data_fi_prevista }}<br>
-    <strong>Data de fi real: </strong>{{ $projecte->data_fi_real }}<br>
-    <strong>Pressupost hores estimades: </strong>{{ $projecte->pressupost_hores_estimades }}<br>
-    <strong>Pressupost hores reals: </strong>{{ $projecte->pressupost_hores_reals }}
-</div>
+        <table class="table table-striped text-center w">
+            <thead>
+            <tr>
+                <th>Codi:</th>
+                <th>Client Id:</th>
+                <th>Gestor Id:</th>
+                <th>Nom:</th>
+                <th>Descripcio:</th>
+                <th>Data Inici:</th>
+                <th>Data Fi Prevista:</th>
+                <th>Data Fi Real:</th>
+                <th>Pressupost hores estimades:</th>
+                <th>Pressupost hores reals:</th>
+                <th>Estat:</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr style="cursor: pointer" onclick="window.location='{{route('clients.show', $projecte->client)}}'">
+                <td>{{ $projecte->codi_projecte }}</td>
+                <td>{{$projecte->client->getId()}}</td>
+                <td>{{$projecte->gestor->getId()}}</td>
+                <td>{{$projecte->nom}}</td>
+                <td>{{$projecte->descripcio}}</td>
+                <td>{{$projecte->data_inici}}</td>
+                <td>{{$projecte->data_fi_prevista}}</td>
+                <td>{{$projecte->data_fi_real}}</td>
+                <td>{{$projecte->pressupost_hores_estimades}}</td>
+                <td>{{$projecte->pressupost_hores_reals}}</td>
 
-</body>
-</html>
+                @switch($projecte->estat)
+                    @case(\App\EstatsEnum::EN_CURS)
+                        <td class="fw-bold text-info">{{ $projecte->estat }}</td>
+                        @break
+                    @case(\App\EstatsEnum::PLANIFICACIO)
+                        <td class="fw-bold text-primary">{{ $projecte->estat }}</td>
+                        @break
+                    @case(\App\EstatsEnum::PAUSAT)
+                        <td class="fw-bold text-warning">{{ $projecte->estat }}</td>
+                        @break
+                    @case(\App\EstatsEnum::FINALITZAT)
+                        <td class="fw-bold text-success">{{ $projecte->estat }}</td>
+                        @break
+                    @case(\App\EstatsEnum::CANCELAT)
+                        <td class="fw-bold text-danger">{{ $projecte->estat }}</td>
+                        @break
+                @endswitch
+            </tr>
+            </tbody>
+        </table>
+        <br>
+        <a class="btn btn-primary" href="{{ route('projectes.index') }}">← Tornar</a>
+        <a class="btn btn-danger" href="{{ route('projectes.edit', $projecte) }}">Editar</a>
+    </div>
+@endsection
+

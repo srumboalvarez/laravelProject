@@ -19,6 +19,8 @@ Route::put('clients/update/{client}', [ClientController::class, 'update'])->name
 // PROJECTES
 Route::get('projectes/index', [ProjecteController::class, 'index'])->name('projectes.index');
 Route::get('projectes/{projecte}', [ProjecteController::class, 'show'])->name('projectes.show');
+Route::get('projectes/edit/{projecte}', [ProjecteController::class, 'edit'])->name('projectes.edit');
+Route::put('projectes/update/{projecte}', [ProjecteController::class, 'update'])->name('projectes.update');
 
 
 Auth::routes();

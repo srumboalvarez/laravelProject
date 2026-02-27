@@ -12,27 +12,8 @@ class ProjecteController extends Controller
 
     // LLISTA PROJECTES
     public function index(){
-        // 1. Creamos un Query Builder limpio
-        $query = Projecte::query();
-
-        // 2. Filtramos por cliente
-        if(request('client_id')){
-            $query->where('client_id', request('client_id'));
-        }
-
-        // 3. Filtramos por estado
-        if(request('estat')){
-            $query->where('estat', request('estat'));
-        }
-
-        // Cargamos las relaciones
-        $projectes = $query->with(['client', 'gestor'])
-            ->paginate(10);
-
-        $clients = Client::where('actiu', true)->get();
-        $estats = collect(EstatsEnum::cases());
-
-        return view('projectes.index', compact('projectes', 'clients', 'estats'));
+        $projectes = Projecte::with(['client', 'gestor'])->get();
+        return view('projectes.index', compact('projectes'));
     }
 
     // DETALL PROJECTE
@@ -59,4 +40,38 @@ class ProjecteController extends Controller
 
         return redirect()->route('projectes.index');
     }
+
+    public function edit(Projecte $projecte){
+
+    }
+
+    public function update(Request $request, Projecte $projecte){
+
+    }
 }
+
+/**
+ * public function index(){
+ * // 1. Creamos un Query Builder limpio
+ * $query = Projecte::query();
+ *
+ * // 2. Filtramos por cliente
+ * if(request('client_id')){
+ * $query->where('client_id', request('client_id'));
+ * }
+ *
+ * // 3. Filtramos por estado
+ * if(request('estat')){
+ * $query->where('estat', request('estat'));
+ * }
+ *
+ * // Cargamos las relaciones
+ * $projectes = $query->with(['client', 'gestor'])
+ * ->paginate(10);
+ *
+ * $clients = Client::where('actiu', true)->get();
+ * $estats = collect(EstatsEnum::cases());
+ *
+ * return view('projectes.index', compact('projectes', 'clients', 'estats'));
+ * }
+ */

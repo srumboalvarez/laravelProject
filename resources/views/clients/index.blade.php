@@ -38,4 +38,4 @@
 </table>
 </div>
 @endsection
-</html>
+

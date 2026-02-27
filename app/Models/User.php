@@ -68,4 +68,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(Client::class, 'client_id');
     }
+
+    public function getId(){
+        return $this->id;
+    }
 }

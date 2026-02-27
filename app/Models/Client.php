@@ -31,4 +31,8 @@ class Client extends Model
     public function esta_actiu(){
         return $this->actiu;
     }
+
+    public function getId(){
+        return $this->id;
+    }
 }

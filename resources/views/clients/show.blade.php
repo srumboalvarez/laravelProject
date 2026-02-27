@@ -32,7 +32,7 @@
             </thead>
             <tbody>
             @foreach($client->projectes as $projecte)
-                <tr>
+                <tr style="cursor: pointer" onclick="window.location='{{route('projectes.show', $projecte)}}'">
                     <td>{{ $projecte->codi_projecte }}</td>
                     <td>{{ $projecte->nom }}</td>
                     <td>{{ $projecte->estat }}</td>
@@ -43,7 +43,6 @@
             @endforeach
             </tbody>
         </table>
-
     @else
         <p>No hi ha projectes per aquest client.</p>
     @endif
