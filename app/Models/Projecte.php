@@ -41,6 +41,11 @@ class Projecte extends Model
         return $this->belongsToMany(User::class, 'projecte_user')->withTimestamps();
     }
 
+    // Relacio 1:1 entre Projectes - Configuracio
+    public function configuracio(){
+        return $this->hasOne(ConfiguracioProjectes::class);
+    }
+
     protected static function booted()
     {
         static::created(function($projecte){
@@ -52,7 +57,11 @@ class Projecte extends Model
             }
 
             $projecte->codi_projecte = 'PROJ-' . $year . str_pad($projecte->id, 3, '0', STR_PAD_LEFT);
-            $projecte->save();
+            $projecte->saveQuietly();
+
+            $projecte->configuracio()->create([
+                'projecte_id' => $projecte->id
+            ]);
         });
     }
 }
