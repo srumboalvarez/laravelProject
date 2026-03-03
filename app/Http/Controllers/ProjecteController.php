@@ -42,13 +42,13 @@ class ProjecteController extends Controller
             'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
             'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
             'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
-            'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
-            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
+            'pressupost_hores_estimades' => ['nullable', 'integer', 'gt::0'],
+            'pressupost_hores_reals' => ['nullable', 'integer', 'gt:0'],
         ]);
 
         Projecte::create($validated);
 
-        return redirect()->route('projectes.index');
+        return redirect()->route('projectes.index')->with('success', 'Projecte creat');
     }
 
     public function edit(Projecte $projecte){
@@ -67,12 +67,13 @@ class ProjecteController extends Controller
             'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
             'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
             'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
-            'pressupost_hores_estimades' => ['nullable', 'integer', 'min:0'],
-            'pressupost_hores_reals' => ['nullable', 'integer', 'min:0'],
+            'pressupost_hores_estimades' => ['nullable', 'integer', 'gt:0'],
+            'pressupost_hores_reals' => ['nullable', 'integer', 'gt:0'],
         ]);
 
         $projecte->update($validated);
-        return redirect()->route('projectes.index');
+
+        return redirect()->route('projectes.index')->with('success', 'Projecte actualitzat');
 
     }
 }

@@ -6,6 +6,11 @@
 
 <a href="{{ route('clients.create') }}" class="btn btn-primary">Crear Client</a>
 
+@if(session('success'))
+    <div class="alert alert-success">
+        {{ session('success') }}
+    </div>
+@endif
 <table class="table table-striped text-center w">
     <thead>
     <tr class="border-0">

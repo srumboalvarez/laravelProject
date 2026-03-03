@@ -34,7 +34,7 @@ class ClientController extends Controller
 
         Client::create($validated);
 
-        return redirect()->route('clients.index');
+        return redirect()->route('clients.index')->with('success', 'Client creat');
     }
 
     public function show(Client $client){
@@ -61,7 +61,8 @@ class ClientController extends Controller
         $validated['actiu'] = $request->has('actiu');
         $client->update($validated);
 
-        return redirect()->route('clients.index');
+
+        return redirect()->route('clients.index')->with('success', 'Client actualitzat');
     }
 
     public function projectes(Client $client)

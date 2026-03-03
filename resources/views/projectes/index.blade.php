@@ -6,6 +6,12 @@
         <a href="{{ route('projectes.create') }}" class="btn btn-primary">Crear Projecte</a>
         <h1 class="my-4">Llistat de Projectes</h1>
 
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
         <table class="table table-striped text-center w">
             <thead>
             <tr class="border-0">

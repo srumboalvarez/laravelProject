@@ -9,6 +9,7 @@
                         <h4 class="mb-4 text-center">
                             {{ isset($client) ? 'Editar Client' : 'Crear Client'}}
                         </h4>
+
                         <form method="POST" action="{{ isset($client) ? route('clients.update', $client) : route('clients.store') }}">
                             @csrf
                             @if(isset($client))
@@ -60,6 +61,7 @@
                             </button>
                             <a href="{{ route('clients.index') }}" class="btn btn-danger">Cancel·lar</a>
                         </form>
+
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul class="mb-0">
