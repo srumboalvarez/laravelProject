@@ -69,6 +69,17 @@ class User extends Authenticatable
         return $this->hasOne(Client::class, 'client_id');
     }
 
+    // Relacio 1:N entre User[creador] - Ticket
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    // Relacio 1:N entre User[autor] - Comentari
+    public function comentaris(){
+        return $this->hasMany(Comentari::class);
+    }
+
     public function getId(){
         return $this->id;
     }

@@ -13,6 +13,24 @@ return new class extends Migration
     {
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
+            $table->string('codi_projecte')->unique()->nullable();
+            $table->string('titol');
+            $table->string('descripcio');
+            $table->integer('hores_estimades')->unsigned();
+            $table->decimal('hores_reals')->default(0);
+            $table->date('data_creacio');
+            $table->date('data_deadline')->nullable();
+            $table->date('data_tancament')->nullable();
+
+            // FK -> Projecte - Ticket
+            $table->foreignId('projecte_id')
+                ->constrained('projectes')
+                ->onDelete('cascade');
+            // FK -> Ticket - User (creador)
+            $table->foreignId('creador_id')
+                ->constrained('users')
+                ->onDelete('cascade');
+
             $table->timestamps();
         });
     }

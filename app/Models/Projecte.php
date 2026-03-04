@@ -40,10 +40,14 @@ class Projecte extends Model
     {
         return $this->belongsToMany(User::class, 'projecte_user')->withTimestamps();
     }
-
     // Relacio 1:1 entre Projectes - Configuracio
     public function configuracio(){
         return $this->hasOne(ConfiguracioProjectes::class);
+    }
+    // Relacio 1:N entre Projecte - Ticket
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
     }
 
     protected static function booted()
