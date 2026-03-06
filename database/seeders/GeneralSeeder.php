@@ -3,9 +3,12 @@
 namespace Database\Seeders;
 
 use App\Models\Client;
+use App\Models\Comentari;
 use App\Models\Projecte;
+use App\Models\Ticket;
 use App\Models\User;
 use App\RolsEnum;
+use Database\Factories\TicketFactory;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use SebastianBergmann\CodeCoverage\Report\Xml\Project;
@@ -40,9 +43,29 @@ class GeneralSeeder extends Seeder
 
         // 4) Equips: assignar 2-4 devs aleatoris a cada projecte (pivot projecte_user)
         foreach ($projectes as $projecte) {
+            $devAssignats = $usersDevs->random(rand(2,4));
             $projecte->desenvolupadors()->attach(
-                $usersDevs->random(rand(2, 4))->pluck('id')->all()
+                $devAssignats->pluck('id')->all()
             );
+
+            for($i = 0; $i < rand(2,3); $i++){
+                $dev = $devAssignats->random();
+
+                $ticket = Ticket::factory()->create([
+                    'projecte_id' => $projecte->id,
+                    'creador_id' => $projecte->gestor_id,
+                    'codi_ticket' => $projecte->codi_projecte . '-T' . str_pad($i + 1, 3, '0', STR_PAD_LEFT ),
+                ]);
+
+                $numComentaris = rand(0,4);
+
+                for($j =0 ; $j < $numComentaris; $j++ ){
+                    Comentari::factory()->create([
+                        'ticket_id' => $ticket->id,
+                        'autor_id' => $devAssignats->random()->id,
+                    ]);
+                }
+            }
         }
 
         // 5) Assignar Clients a usuaris

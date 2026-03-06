@@ -40,14 +40,4 @@ class Ticket extends Model
     public function comentari(){
         return $this->hasMany(Comentari::class);
     }
-
-    public static function booted(){
-        static::created(function ($ticket) {
-            $year = date('Y');
-            $ticket->codi_ticket = 'PROJ-' . $year . str_pad($ticket->id, 3, '0', STR_PAD_LEFT);
-            $ticket->save();
-        });
-    }
-
-
 }

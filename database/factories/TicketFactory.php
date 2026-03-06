@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\EstatTicketEnum;
+use Faker\Factory as FakerFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -16,8 +18,11 @@ class TicketFactory extends Factory
      */
     public function definition(): array
     {
+
+        // Això ens omplirà els camps en castellà
+        $faker_es = FakerFactory::create('es_ES');
         return [
-            //
+            'descripcio' => $faker_es->paragraph(2),
         ];
     }
 }

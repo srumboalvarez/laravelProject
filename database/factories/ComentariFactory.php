@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\EstatTicketEnum;
+use Faker\Factory as FakerFactory;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -16,8 +18,11 @@ class ComentariFactory extends Factory
      */
     public function definition(): array
     {
+        $faker_es = FakerFactory::create('es_ES');
+
         return [
-            //
+            'text' => $faker_es->paragraph(1),
         ];
+
     }
 }
