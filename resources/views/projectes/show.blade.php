@@ -2,7 +2,9 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @section('content')
     <div class="m-5">
-        <h1>Projecte: {{ $projecte->nom }}</h1>
+        <a href="{{route('tickets.create')}}" class="btn btn-primary">Crear Ticket</a>
+
+        <h1 class="my-4">Projecte: {{ $projecte->nom }}</h1>
 
         <table class="table table-striped text-center w">
             <thead>
@@ -53,6 +55,54 @@
             </tr>
             </tbody>
         </table>
+
+        <h2>Tickets de projecte</h2>
+        @if($projecte->numero_tickets() > 0)
+            <table class="table table-striped text-center">
+                <thead>
+                <tr>
+                    <th>Codi Ticket</th>
+                    <th>Titol</th>
+                    <th>Descripcio</th>
+                    <th>Hores Estimades</th>
+                    <th>Hores Reals</th>
+                    <th>Data Creacio</th>
+                    <th>Deadline</th>
+                    <th>Data Tancament</th>
+                    <th>Estat</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach($projecte->tickets as $ticket)
+                    <tr style="cursor: pointer" onclick="window.location='{{route('tickets.show', $projecte)}}'">
+                        <td>{{ $ticket->codi_ticket }}</td>
+                        <td>{{ $ticket->titol }}</td>
+                        <td>{{ $ticket->descripcio }}</td>
+                        <td>{{ $ticket->hores_estimades }}</td>
+                        <td>{{ $ticket->hores_reals }}</td>
+                        <td>{{ $ticket->data_creacio }}</td>
+                        <td>{{ $ticket->data_deadline }}</td>
+                        <td>{{ $ticket->data_tancament }}</td>
+                        @switch($ticket->estat)
+                            @case(\App\EstatTicketEnum::NOU)
+                                <td class="fw-bold text-success">{{ $ticket->estat }}</td>
+                                @break
+                            @case(\App\EstatTicketEnum::OBERT)
+                                <td class="fw-bold text-info">{{ $ticket->estat }}</td>
+                                @break
+                            @case(\App\EstatTicketEnum::TANCAT)
+                                <td class="fw-bold text-warning">{{ $ticket->estat }}</td>
+                                @break
+                        @endswitch
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+
+        @else
+            <p>No hi ha tickets per aquest projecte</p>
+        @endif
+
         <br>
         <a class="btn btn-primary" href="{{ route('projectes.index') }}">← Tornar</a>
         <a class="btn btn-danger" href="{{ route('projectes.edit', $projecte) }}">Editar</a>

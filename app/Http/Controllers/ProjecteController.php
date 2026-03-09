@@ -21,7 +21,7 @@ class ProjecteController extends Controller
 
     // DETALL PROJECTE
     public function show(Projecte $projecte){
-        $projecte->load('client', 'gestor');
+        $projecte->load('client', 'gestor', 'tickets');
         return view('projectes.show', compact('projecte'));
     }
 

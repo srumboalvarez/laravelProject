@@ -27,6 +27,11 @@ class Projecte extends Model
     protected $guarded = ['codi_projecte'];
     protected $casts = ['estat' => EstatsEnum::class, 'data_inici' => 'date:Y-m-d'];
 
+    public function numero_tickets()
+    {
+        return $this->tickets()->count();
+    }
+
     // Relacio N:1 entre Projecte - Client
     public function client(){
         return $this->belongsTo(Client::class, 'client_id');
@@ -40,6 +45,15 @@ class Projecte extends Model
     {
         return $this->belongsToMany(User::class, 'projecte_user')->withTimestamps();
     }
+    // Relacio 1:1 entre Projectes - Configuracio
+    public function configuracio(){
+        return $this->hasOne(ConfiguracioProjectes::class);
+    }
+    // Relacio 1:N entre Projecte - Ticket
+    public function tickets()
+    {
+        return $this->hasMany(Ticket::class);
+    }
 
     protected static function booted()
     {
@@ -52,7 +66,11 @@ class Projecte extends Model
             }
 
             $projecte->codi_projecte = 'PROJ-' . $year . str_pad($projecte->id, 3, '0', STR_PAD_LEFT);
-            $projecte->save();
+            $projecte->saveQuietly();
+
+            $projecte->configuracio()->create([
+                'projecte_id' => $projecte->id
+            ]);
         });
     }
 }
