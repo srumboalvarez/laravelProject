@@ -6,6 +6,7 @@
             <div class="col-md-7">
                 <div class="card shadow">
                     <div class="card-body">
+
                         <h4 class="mb-4 text-center">
                             {{ isset($projecte) ? 'Editar Projecte' : 'Crear Projecte'}}
                         </h4>
@@ -68,8 +69,6 @@
                             </button>
                             <a href="{{ route('projectes.index') }}" class="btn btn-danger">Cancel·lar</a>
                         </form>
-
-
                         @if ($errors->any())
                             <div class="alert alert-danger">
                                 <ul class="mb-0">
