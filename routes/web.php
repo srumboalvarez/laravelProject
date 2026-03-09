@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ProjecteController;
+use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -24,6 +25,9 @@ Route::get('projectes/{projecte}', [ProjecteController::class, 'show'])->name('p
 Route::get('projectes/edit/{projecte}', [ProjecteController::class, 'edit'])->name('projectes.edit');
 Route::put('projectes/update/{projecte}', [ProjecteController::class, 'update'])->name('projectes.update');
 
+// TICKETS
+Route::get('tickets/index', [TicketController::class, 'index'])->name('tickets.index');
+Route::get('tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
 
 Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

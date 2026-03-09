@@ -27,6 +27,11 @@ class Projecte extends Model
     protected $guarded = ['codi_projecte'];
     protected $casts = ['estat' => EstatsEnum::class, 'data_inici' => 'date:Y-m-d'];
 
+    public function numero_tickets()
+    {
+        return $this->tickets()->count();
+    }
+
     // Relacio N:1 entre Projecte - Client
     public function client(){
         return $this->belongsTo(Client::class, 'client_id');

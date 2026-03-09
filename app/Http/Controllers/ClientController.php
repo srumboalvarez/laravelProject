@@ -64,10 +64,4 @@ class ClientController extends Controller
 
         return redirect()->route('clients.index')->with('success', 'Client actualitzat');
     }
-
-    public function projectes(Client $client)
-    {
-
-    }
-
 }

@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
             $table->string('codi_ticket')->unique()->nullable();
-            $table->string('codi_projecte')->unique()->nullable();
             $table->string('titol')->unique()->nullable();
             $table->string('descripcio');
             $table->integer('hores_estimades')->unsigned()->nullable();
@@ -22,6 +21,12 @@ return new class extends Migration
             $table->date('data_creacio')->nullable();
             $table->date('data_deadline')->nullable();
             $table->date('data_tancament')->nullable();
+            $table->enum('estat',[
+                'NOU',
+                'OBERT',
+                'TANCAT',
+            ]);
+
 
             // FK -> Projecte - Ticket
             $table->foreignId('projecte_id')
