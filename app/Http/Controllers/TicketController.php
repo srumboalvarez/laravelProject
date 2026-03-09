@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Projecte;
 use App\Models\Ticket;
 
 class TicketController extends Controller
@@ -13,14 +14,13 @@ class TicketController extends Controller
     }
 
     public function create(){
-
+        $projecte =  Projecte::all();
+        return view('tickets.form', compact('projecte'));
     }
 
     public function show(Ticket $ticket)
     {
-        $ticket = Ticket::with('comentaris');
-
+        $ticket->with('comentaris');
         return view('tickets.show', compact('ticket'));
     }
-
 }

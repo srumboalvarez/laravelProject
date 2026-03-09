@@ -3,32 +3,53 @@
 @section('content')
     <div class="m-5">
         <h1>Ticket: {{ $ticket->codi_ticket }}</h1>
+        <table class="table table-striped text-center">
+            <thead>
+            <tr>
+                <th>Projecte Id</th>
+                <th>Creador Id</th>
+                <th>Titol</th>
+                <th>Descripcio</th>
+                <th>Hores Estimades</th>
+                <th>Hores Reals</th>
+                <th>Data Creacio</th>
+                <th>Data Deadline</th>
+                <th>Data Tancament</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>{{ $ticket->projecte_id }}</td>
+                <td>{{ $ticket->creador_id }}</td>
+                <td>{{ $ticket->titol }}</td>
+                <td>{{ $ticket->hores_estimades }}</td>
+                <td>{{ $ticket->hores_reals }}</td>
+                <td>{{ $ticket->data_creacio }}</td>
+                <td>{{ $ticket->daa_deadline }}</td>
+                <td>{{ $ticket->data_creament }}</td>
+                <td>{{ $ticket->data_tancament }}</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2 class="my-4">Comentaris</h2>
+        <table class="table table-striped text-center">
+            <thead>
+            <tr>
+                <th>Autor Id</th>
+                <th>Text</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach($ticket->comentaris as $comentari)
+                <tr>
+                    <td>{{ $comentari->ticket_id}}</td>
+                    <td>{{ $comentari->text }}</td>
+                </tr>
+
+            @endforeach
+            </tbody>
+
+        </table>
     </div>
-    <talbe class="table table-striped text-center">
-        <thead>
-        <tr>
-            <td>Projecte Id</td>
-            <td>Creador Id</td>
-            <td>Titol</td>
-            <td>Descripcio</td>
-            <td>Hores Estimades</td>
-            <td>Hores Reals</td>
-            <td>Data Creacio</td>
-            <td>Data Deadline</td>
-            <td>Data Tancament</td>
-        </tr>
-        </thead>
-        <tbody>
-        <tr style="cursor: pointer" onclick="window.location=''">
-            <td>{{ $ticket->projecte_id }}</td>
-            <td>{{ $ticket->creador_id }}</td>
-            <td>{{ $ticket->titol }}</td>
-            <td>{{ $ticket->hores_estimades }}</td>
-            <td>{{ $ticket->hores_reals }}</td>
-            <td>{{ $ticket->data_creacio }}</td>
-            <td>{{ $ticket->daa_deadline }}</td>
-            <td>{{ $ticket->data_creament }}</td>
-        </tr>
-        </tbody>
-    </talbe>
 @endsection

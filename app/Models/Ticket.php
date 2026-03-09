@@ -37,7 +37,7 @@ class Ticket extends Model
     }
 
     // Relacio 1:N entre Ticket - Comentari
-    public function comentari(){
+    public function comentaris(){
         return $this->hasMany(Comentari::class);
     }
 }

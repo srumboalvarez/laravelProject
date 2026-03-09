@@ -28,6 +28,8 @@ Route::put('projectes/update/{projecte}', [ProjecteController::class, 'update'])
 // TICKETS
 Route::get('tickets/index', [TicketController::class, 'index'])->name('tickets.index');
 Route::get('tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+Route::get('tickets/create', [TicketController::class, 'create'])->name('tickets.create');
+
 
 Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

@@ -2,7 +2,9 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @section('content')
     <div class="m-5">
-        <h1>Projecte: {{ $projecte->nom }}</h1>
+        <a href="{{route('tickets.create')}}" class="btn btn-primary">Crear Ticket</a>
+
+        <h1 class="my-4">Projecte: {{ $projecte->nom }}</h1>
 
         <table class="table table-striped text-center w">
             <thead>
