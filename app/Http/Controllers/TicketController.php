@@ -40,7 +40,7 @@ class TicketController extends Controller
             'data_deadline' => ['nullable', 'date'],
         ]);
 
-        Ticket::create($validated);
+        Ticket::create(array_merge($validated, ['estat' => 'NOU']));
         return redirect()->route('projectes.index')->with('success', 'Ticket creat');
     }
 
