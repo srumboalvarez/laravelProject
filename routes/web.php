@@ -27,8 +27,11 @@ Route::put('projectes/update/{projecte}', [ProjecteController::class, 'update'])
 
 // TICKETS
 Route::get('tickets/index', [TicketController::class, 'index'])->name('tickets.index');
-Route::get('tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
 Route::get('tickets/create', [TicketController::class, 'create'])->name('tickets.create');
+Route::post('tickets', [TicketController::class, 'store'])->name('tickets.store');
+Route::get('tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+Route::get('tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('tickets.edit');
+Route::put('tickets/update/{ticket}', [TicketController::class, 'update'])->name('tickets.update');
 
 
 Auth::routes();
