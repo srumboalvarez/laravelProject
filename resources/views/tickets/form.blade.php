@@ -27,7 +27,7 @@
                             </div>
                             <div class="mb-3">
                                 <label>Autor</label>
-                                <select name="autor_id" class="form-select">
+                                <select name="creador_id" class="form-select">
                                     <option value="--- Selecciona un autor --- ">--- Selecciona un autor ---</option>
                                     @foreach($devs as $dev)
                                         <option value="{{ $dev->id }}" {{(int) old('creador_id', $ticket->creador_id ?? 0) === $dev->id ? 'selected' : ''}}>
