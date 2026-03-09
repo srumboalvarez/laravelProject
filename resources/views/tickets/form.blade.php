@@ -16,8 +16,8 @@
                             @endif
                             <div class="mb-3">
                                 <label>Projecte</label>
-                                <select name="project_id" class="form-select">
-                                    <option value="--- Selecciona un projecte --- ">--- Selecciona un projecte ---</option>
+                                <select name="projecte_id" class="form-select">
+                                    <option value="">--- Selecciona un projecte ---</option>
                                     @foreach($projectes as $projecte)
                                         <option value="{{ $projecte->id }}" {{(int) old('projecte_id', $ticket->projecte_id ?? 0) === $projecte->id ? 'selected' : ''}}>
                                             {{ $projecte->nom }}
@@ -28,7 +28,7 @@
                             <div class="mb-3">
                                 <label>Autor</label>
                                 <select name="creador_id" class="form-select">
-                                    <option value="--- Selecciona un autor --- ">--- Selecciona un autor ---</option>
+                                    <option value="">--- Selecciona un autor ---</option>
                                     @foreach($devs as $dev)
                                         <option value="{{ $dev->id }}" {{(int) old('creador_id', $ticket->creador_id ?? 0) === $dev->id ? 'selected' : ''}}>
                                             {{ $dev->name }}

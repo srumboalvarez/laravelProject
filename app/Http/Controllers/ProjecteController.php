@@ -42,7 +42,7 @@ class ProjecteController extends Controller
             'data_inici' => ['nullable', 'date', 'before_or_equal:data_inici'],
             'data_fi_prevista' => ['nullable', 'date', 'after:data_inici'],
             'data_fi_real' => ['nullable', 'date', 'after_or_equal:data_fi_prevista'],
-            'pressupost_hores_estimades' => ['nullable', 'integer', 'gt::0'],
+            'pressupost_hores_estimades' => ['nullable', 'integer', 'gt:0'],
             'pressupost_hores_reals' => ['nullable', 'integer', 'gt:0'],
         ]);
 

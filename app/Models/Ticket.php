@@ -15,6 +15,7 @@ class Ticket extends Model
         'projecte_id',
         'creador_id',
         'titol',
+        'estat',
         'descripcio',
         'hores_estimades',
         'hores_reals',

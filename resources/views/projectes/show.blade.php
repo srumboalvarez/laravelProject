@@ -74,7 +74,7 @@
                 </thead>
                 <tbody>
                 @foreach($projecte->tickets as $ticket)
-                    <tr style="cursor: pointer" onclick="window.location='{{route('tickets.show', $projecte)}}'">
+                    <tr style="cursor: pointer" onclick="window.location='{{route('tickets.show', $ticket)}}'">
                         <td>{{ $ticket->codi_ticket }}</td>
                         <td>{{ $ticket->titol }}</td>
                         <td>{{ $ticket->descripcio }}</td>
