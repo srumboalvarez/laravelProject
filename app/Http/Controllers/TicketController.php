@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\EstatTicketEnum;
 use App\Models\Projecte;
 use App\Models\Ticket;
 use App\Models\User;
@@ -39,8 +40,7 @@ class TicketController extends Controller
             'data_creacio' => ['nullable', 'date'],
             'data_deadline' => ['nullable', 'date'],
         ]);
-
-        Ticket::create(array_merge($validated, ['estat' => 'NOU']));
+        Ticket::create(array_merge($validated, ['estat' => EstatTicketEnum::NOU]));
         return redirect()->route('projectes.index')->with('success', 'Ticket creat');
     }
 
