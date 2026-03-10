@@ -46,6 +46,13 @@ class ProjecteController extends Controller
             'pressupost_hores_reals' => ['nullable', 'integer', 'gt:0'],
         ]);
 
+        $client = Client::findOrFail($validated['client_id']);
+        if (! $client->actiu) {
+            return back()
+                ->withErrors(['client_id' => 'El client seleccionat està inactiu.'])
+                ->withInput();
+        }
+
         Projecte::create($validated);
 
         return redirect()->route('projectes.index')->with('success', 'Projecte creat');
@@ -70,6 +77,13 @@ class ProjecteController extends Controller
             'pressupost_hores_estimades' => ['nullable', 'integer', 'gt:0'],
             'pressupost_hores_reals' => ['nullable', 'integer', 'gt:0'],
         ]);
+
+        $client = Client::findOrFail($validated['client_id']);
+        if (! $client->actiu) {
+            return back()
+                ->withErrors(['client_id' => 'El client seleccionat està inactiu.'])
+                ->withInput();
+        }
 
         $projecte->update($validated);
 

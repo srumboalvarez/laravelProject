@@ -46,11 +46,25 @@ class TicketController extends Controller
 
     public function edit(Ticket $ticket)
     {
-
+        $projectes = Projecte::findOrFail($ticket->projecte_id);
+        $devs = User::where('id', $ticket->creador_id)->get();
+        return view('tickets.form', compact('ticket', 'projectes', 'devs'));
     }
 
-    public function update(Ticket $ticket)
+    public function update(Request $request, Ticket $ticket)
     {
+        $validated = $request->validate([
+            'projecte_id' => ['required', 'exists:projectes,id'],
+            'creador_id' => ['required', 'exists:users,id'],
+            'titol' => ['required'],
+            'descripcio' => ['required'],
+            'hores_estimades' => ['nullable', 'integer', 'gt:0'],
+            'data_creacio' => ['nullable', 'date'],
+            'data_deadline' => ['nullable', 'date'],
+        ]);
 
+        $ticket->update($validated);
+
+        return redirect()->route('projectes.index')->with('success', 'Ticket editat');
     }
 }

@@ -32,6 +32,8 @@ class ClientController extends Controller
 
         ]);
 
+        $validated['actiu'] = $request->has('actiu');
+
         Client::create($validated);
 
         return redirect()->route('clients.index')->with('success', 'Client creat');
