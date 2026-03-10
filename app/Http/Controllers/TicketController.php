@@ -46,7 +46,7 @@ class TicketController extends Controller
 
     public function edit(Ticket $ticket)
     {
-        $projectes = Projecte::findOrFail($ticket->projecte_id);
+        $projectes = Projecte::all();
         $devs = User::where('id', $ticket->creador_id)->get();
         return view('tickets.form', compact('ticket', 'projectes', 'devs'));
     }

@@ -39,7 +39,7 @@
                             <div class="mb-3">
                                 <label class="form-label">Titol</label>
                                 <input name="titol" type="text" class="form-control"
-                                value="{{ old('titol'), $ticket->titol ?? '' }}">
+                                value="{{ old('titol', $ticket->titol ?? '') }}">
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Descripcio</label>
