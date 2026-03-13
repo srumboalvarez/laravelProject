@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ComentariController;
 use App\Http\Controllers\ProjecteController;
 use App\Http\Controllers\TicketController;
 use Illuminate\Support\Facades\Route;
@@ -32,7 +33,9 @@ Route::post('tickets', [TicketController::class, 'store'])->name('tickets.store'
 Route::get('tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
 Route::get('tickets/edit/{ticket}', [TicketController::class, 'edit'])->name('tickets.edit');
 Route::put('tickets/update/{ticket}', [TicketController::class, 'update'])->name('tickets.update');
+Route::get('tickets/{ticket}/comentaris/create', [ComentariController::class, 'create'])->name('comentaris.create');
 
-
+// COMENTARI
+Route::post('comentaris', [ComentariController::class, 'store'])->name('comentaris.store');
 Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
