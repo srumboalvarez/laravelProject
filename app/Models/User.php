@@ -87,4 +87,23 @@ class User extends Authenticatable
     public function getNom(){
         return $this->name;
     }
+
+    public function isAdmin() : bool
+    {
+        return $this->rol === RolsEnum::ADMIN;
+    }
+
+    public function isGestor() : bool{
+        return $this->rol === RolsEnum::GESTOR;
+    }
+
+    public function isDev(): bool
+    {
+        return $this->rol === RolsEnum::DESENVOLUPADOR;
+    }
+
+    public function isClient(): bool
+    {
+        return $this->rol === RolsEnum::CLIENT;
+    }
 }

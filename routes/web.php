@@ -37,5 +37,7 @@ Route::get('tickets/{ticket}/comentaris/create', [ComentariController::class, 'c
 
 // COMENTARI
 Route::post('comentaris', [ComentariController::class, 'store'])->name('comentaris.store');
+
+
 Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
