@@ -30,7 +30,19 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        @auth
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('projectes.index') }}">Projectes</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('tickets.index') }}">Tickets</a>
+                            </li>
+                            @can('viewAny', App\Models\Client::class)
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('clients.index') }}">Clients</a>
+                                </li>
+                            @endcan
+                        @endauth
                     </ul>
 
                     <!-- Right Side Of Navbar -->

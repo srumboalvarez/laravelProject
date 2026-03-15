@@ -3,7 +3,9 @@
 
 @section('content')
     <div class="m-5">
-        <a href="{{ route('projectes.create') }}" class="btn btn-primary">Crear Projecte</a>
+        @can('create', App\Models\Projecte::class)
+            <a href="{{ route('projectes.create') }}" class="btn btn-primary">Crear Projecte</a>
+        @endcan
         <h1 class="my-4">Llistat de Projectes</h1>
 
         @if(session('success'))
@@ -26,6 +28,7 @@
                 <th>Pressupost hores estimades:</th>
                 <th>Pressupost hores reals:</th>
                 <th>Estat:</th>
+                <th>Accions</th>
             </tr>
             </thead>
             <tbody>
@@ -58,6 +61,11 @@
                             <td class="fw-bold text-danger">{{ $projecte->estat }}</td>
                             @break
                     @endswitch
+                    <td>
+                        @can('update', $projecte)
+                            <a href="{{ route('projectes.edit', $projecte) }}" class="btn btn-sm btn-warning" onclick="event.stopPropagation()">Editar</a>
+                        @endcan
+                    </td>
                 </tr>
             @endforeach
             </tbody>

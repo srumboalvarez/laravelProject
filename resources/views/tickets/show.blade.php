@@ -53,6 +53,8 @@
         <br>
         <a class="btn btn-primary" href="{{ route('projectes.index') }}">← Tornar</a>
         <a class="btn btn-primary" href="{{ route('comentaris.create', $ticket) }}">Afegir Comentari</a>
-        <a class="btn btn-danger" href="{{ route('tickets.edit', $ticket) }}">Editar</a>
+        @can('update', $ticket)
+            <a class="btn btn-danger" href="{{ route('tickets.edit', $ticket) }}">Editar</a>
+        @endcan
     </div>
 @endsection

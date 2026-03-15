@@ -4,7 +4,9 @@
 <div class="m-5">
 <h1>Llistat de Clients</h1>
 
-<a href="{{ route('clients.create') }}" class="btn btn-primary">Crear Client</a>
+@can('create', App\Models\Client::class)
+    <a href="{{ route('clients.create') }}" class="btn btn-primary">Crear Client</a>
+@endcan
 
 @if(session('success'))
     <div class="alert alert-success">
@@ -31,7 +33,11 @@
             <td>{{ $client->email_contacte }}</td>
             <td>{{ $client->telefon }}</td>
             <td>{{ $client->numero_projectes() }}</td>
-            <td>No Actions</td>
+            <td>
+                @can('update', $client)
+                    <a href="{{ route('clients.edit', $client) }}" class="btn btn-sm btn-warning" onclick="event.stopPropagation()">Editar</a>
+                @endcan
+            </td>
             @if($client->esta_actiu())
                 <td class="fw-bold text-success">ACTIU</td>
             @else

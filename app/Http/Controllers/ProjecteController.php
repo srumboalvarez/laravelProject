@@ -12,10 +12,33 @@ use Illuminate\Support\Facades\Auth;
 
 class ProjecteController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Projecte::class, 'projecte');
+    }
 
     // LLISTA PROJECTES
     public function index(){
-        $projectes = Projecte::with(['client', 'gestor'])->get();
+        $user = Auth::user();
+
+        if ($user->isAdmin() || $user->isGestor()) {
+            $projectes = Projecte::with(['client', 'gestor'])->get();
+
+        } elseif ($user->isDev()) {
+            $projectes = Projecte::with(['client', 'gestor'])
+                ->whereHas('desenvolupadors', function ($q) use ($user) {
+                    $q->where('users.id', $user->id);
+                })->get();
+
+        } elseif ($user->isClient()) {
+            $projectes = Projecte::with(['client', 'gestor'])
+                ->where('client_id', $user->client_id)
+                ->get();
+
+        } else {
+            $projectes = collect();
+        }
+
         return view('projectes.index', compact('projectes'));
     }
 
@@ -88,32 +111,5 @@ class ProjecteController extends Controller
         $projecte->update($validated);
 
         return redirect()->route('projectes.index')->with('success', 'Projecte actualitzat');
-
     }
 }
-
-/**
- * public function index(){
- * // 1. Creamos un Query Builder limpio
- * $query = Projecte::query();
- *
- * // 2. Filtramos por cliente
- * if(request('client_id')){
- * $query->where('client_id', request('client_id'));
- * }
- *
- * // 3. Filtramos por estado
- * if(request('estat')){
- * $query->where('estat', request('estat'));
- * }
- *
- * // Cargamos las relaciones
- * $projectes = $query->with(['client', 'gestor'])
- * ->paginate(10);
- *
- * $clients = Client::where('actiu', true)->get();
- * $estats = collect(EstatsEnum::cases());
- *
- * return view('projectes.index', compact('projectes', 'clients', 'estats'));
- * }
- */
