@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\RolsEnum;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -36,5 +38,15 @@ class LoginController extends Controller
     {
         $this->middleware('guest')->except('logout');
         $this->middleware('auth')->only('logout');
+    }
+
+    protected function authenticated(Request $request, $user)
+    {
+        return match($user->rol) {
+            RolsEnum::ADMIN, RolsEnum::GESTOR => redirect()->route('clients.index'),
+            RolsEnum::DESENVOLUPADOR           => redirect()->route('projectes.index'),
+            RolsEnum::CLIENT                   => redirect()->route('projectes.index'),
+            default                            => redirect('/home'),
+        };
     }
 }

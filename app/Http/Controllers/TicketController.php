@@ -8,24 +8,59 @@ use App\Models\Ticket;
 use App\Models\User;
 use App\RolsEnum;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TicketController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Ticket::class, 'ticket');
+    }
+
     public function index()
     {
-        $tickets = Ticket::all();
+        $user = Auth::user();
+
+        if ($user->isAdmin() || $user->isGestor()) {
+            $tickets = Ticket::with('projecte')->get();
+
+        } elseif ($user->isDev()) {
+            $tickets = Ticket::with('projecte')
+                ->whereHas('projecte.desenvolupadors', function ($q) use ($user) {
+                    $q->where('users.id', $user->id);
+                })->get();
+
+        } elseif ($user->isClient()) {
+            $tickets = Ticket::with('projecte')
+                ->whereHas('projecte', function ($q) use ($user) {
+                    $q->where('client_id', $user->client_id);
+                })->get();
+
+        } else {
+            $tickets = collect();
+        }
+
         return view('tickets.index', compact('tickets'));
     }
 
     public function create(){
-        $projectes =  Projecte::all();
+        $user = Auth::user();
+
+        if ($user->isAdmin() || $user->isGestor()) {
+            $projectes = Projecte::all();
+        } else {
+            $projectes = Projecte::whereHas('desenvolupadors', function ($q) use ($user) {
+                $q->where('users.id', $user->id);
+            })->get();
+        }
+
         $devs = User::where('rol', RolsEnum::DESENVOLUPADOR)->get();
         return view('tickets.form', compact('projectes', 'devs'));
     }
 
     public function show(Ticket $ticket)
     {
-        $ticket->with('comentaris');
+        $ticket->load('comentaris.autor');
         return view('tickets.show', compact('ticket'));
     }
 

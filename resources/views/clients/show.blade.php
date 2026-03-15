@@ -48,7 +48,9 @@
     @endif
     <br>
     <a class="btn btn-primary" href="{{ route('clients.index') }}">← Tornar</a>
-    <a class="btn btn-danger" href="{{ route('clients.edit', $client) }}">Editar</a>
+    @can('update', $client)
+        <a class="btn btn-danger" href="{{ route('clients.edit', $client) }}">Editar</a>
+    @endcan
     </div>
 @endsection
 

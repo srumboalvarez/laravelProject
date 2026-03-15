@@ -2,7 +2,9 @@
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 @section('content')
     <div class="m-5">
-        <a href="{{route('tickets.create')}}" class="btn btn-primary">Crear Ticket</a>
+        @can('create', App\Models\Ticket::class)
+            <a href="{{route('tickets.create')}}" class="btn btn-primary">Crear Ticket</a>
+        @endcan
 
         <h1 class="my-4">Projecte: {{ $projecte->nom }}</h1>
 
@@ -105,7 +107,9 @@
 
         <br>
         <a class="btn btn-primary" href="{{ route('projectes.index') }}">← Tornar</a>
-        <a class="btn btn-danger" href="{{ route('projectes.edit', $projecte) }}">Editar</a>
+        @can('update', $projecte)
+            <a class="btn btn-danger" href="{{ route('projectes.edit', $projecte) }}">Editar</a>
+        @endcan
     </div>
 @endsection
 

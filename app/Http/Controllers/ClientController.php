@@ -3,11 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
-use App\Models\Projecte;
 use Illuminate\Http\Request;
 
 class ClientController extends Controller
 {
+    public function __construct()
+    {
+        $this->authorizeResource(Client::class, 'client');
+    }
 
     // LLISTA CLIENTS
     public function index(){
@@ -40,9 +43,7 @@ class ClientController extends Controller
     }
 
     public function show(Client $client){
-
-        $client->with('projectes');
-
+        $client->load('projectes');
         return view('clients.show', compact('client'));
     }
 
@@ -62,7 +63,6 @@ class ClientController extends Controller
 
         $validated['actiu'] = $request->has('actiu');
         $client->update($validated);
-
 
         return redirect()->route('clients.index')->with('success', 'Client actualitzat');
     }
