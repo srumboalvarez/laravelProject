@@ -22,11 +22,11 @@
                 <td>{{ $ticket->projecte_id }}</td>
                 <td>{{ $ticket->creador_id }}</td>
                 <td>{{ $ticket->titol }}</td>
+                <td>{{ $ticket->descripcio }}</td>
                 <td>{{ $ticket->hores_estimades }}</td>
                 <td>{{ $ticket->hores_reals }}</td>
                 <td>{{ $ticket->data_creacio }}</td>
-                <td>{{ $ticket->daa_deadline }}</td>
-                <td>{{ $ticket->data_creament }}</td>
+                <td>{{ $ticket->data_deadline }}</td>
                 <td>{{ $ticket->data_tancament }}</td>
             </tr>
             </tbody>
@@ -38,13 +38,23 @@
             <tr>
                 <th>Autor Id</th>
                 <th>Text</th>
+                <th>Accions</th>
             </tr>
             </thead>
             <tbody>
             @foreach($ticket->comentaris as $comentari)
                 <tr>
-                    <td>{{ $comentari->ticket_id}}</td>
+                    <td>{{ $comentari->autor_id}}</td>
                     <td>{{ $comentari->text }}</td>
+                    <td>
+                        @can('delete', $comentari)
+                            <form method="POST" action="{{ route('comentaris.destroy', $comentari) }}" onsubmit="return confirm('Segur que vols eliminar aquest comentari?')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                            </form>
+                        @endcan
+                    </td>
                 </tr>
 
             @endforeach

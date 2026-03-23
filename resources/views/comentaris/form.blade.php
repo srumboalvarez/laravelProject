@@ -12,17 +12,6 @@
                             @csrf
                             <input type="hidden" name="ticket_id" value="{{$ticket->id}}">
                             <div class="mb-3">
-                                <label class="form-label">Autor</label>
-                                <select name="autor_id" class="form-select">
-                                    <option>-- Selecciona l'autor del ticket --</option>
-                                    @foreach($devs as $dev)
-                                        <option value="{{ $dev->id }}" {{(int) old('autor_id', $ticket->creador_id ?? 0) === $dev->id ? 'selected' : ''}}>
-                                            {{$dev->name}}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="mb-3">
                                 <label class="form-label">Text</label>
                                 <input name="text" type="text" class="form-control ">
                             </div>

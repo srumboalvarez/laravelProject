@@ -5,6 +5,10 @@
     <div class="m-5">
         <h1>Llista de Tickets</h1>
 
+        @can('create', App\Models\Ticket::class)
+            <a href="{{ route('tickets.create') }}" class="btn btn-primary mb-3">Crear Ticket</a>
+        @endcan
+
         @if(session('success'))
             <div class="alert alert-success">
                 {{ session('success') }}
@@ -24,6 +28,7 @@
                 <th>Data Creacio</th>
                 <th>Data Deadline</th>
                 <th>Data Tancament</th>
+                <th>Accions</th>
             </tr>
             </thead>
             <tbody>
@@ -46,11 +51,16 @@
                             <td class="fw-bold text-warning">{{ $ticket->estat }}</td>
                             @break
                     @endswitch
-                    <td>{{ $ticket->hores_extres }}</td>
+                    <td>{{ $ticket->hores_estimades }}</td>
                     <td>{{ $ticket->hores_reals }}</td>
                     <td>{{ $ticket->data_creacio }}</td>
                     <td>{{ $ticket->data_deadline }}</td>
                     <td>{{ $ticket->data_tancament }}</td>
+                    <td>
+                        @can('update', $ticket)
+                            <a href="{{ route('tickets.edit', $ticket) }}" class="btn btn-sm btn-warning" onclick="event.stopPropagation()">Editar</a>
+                        @endcan
+                    </td>
                 </tr>
             @endforeach
             </tbody>

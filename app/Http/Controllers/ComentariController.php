@@ -43,4 +43,12 @@ class ComentariController extends Controller
         Comentari::create($data);
         return redirect()->route('tickets.show', $ticket->id);
     }
+
+    public function destroy(Comentari $comentari)
+    {
+        $this->authorize('delete', $comentari);
+        $ticketId = $comentari->ticket_id;
+        $comentari->delete();
+        return redirect()->route('tickets.show', $ticketId);
+    }
 }

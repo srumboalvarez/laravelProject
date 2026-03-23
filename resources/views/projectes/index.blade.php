@@ -14,12 +14,40 @@
             </div>
         @endif
 
+        {{-- Filtres --}}
+        <form method="GET" action="{{ route('projectes.index') }}" class="row g-2 mb-4">
+            <div class="col-md-4">
+                <select name="client_id" class="form-select">
+                    <option value="">-- Tots els clients --</option>
+                    @foreach($clients as $client)
+                        <option value="{{ $client->id }}" {{ request('client_id') == $client->id ? 'selected' : '' }}>
+                            {{ $client->nom }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="estat" class="form-select">
+                    <option value="">-- Tots els estats --</option>
+                    @foreach($estats as $estat)
+                        <option value="{{ $estat->value }}" {{ request('estat') === $estat->value ? 'selected' : '' }}>
+                            {{ $estat->value }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-secondary">Filtrar</button>
+                <a href="{{ route('projectes.index') }}" class="btn btn-outline-secondary">Netejar</a>
+            </div>
+        </form>
+
         <table class="table table-striped text-center w">
             <thead>
             <tr class="border-0">
                 <th>Codi:</th>
-                <th>Client Id:</th>
-                <th>Gestor Id:</th>
+                <th>Client:</th>
+                <th>Gestor:</th>
                 <th>Nom:</th>
                 <th>Descripcio:</th>
                 <th>Data Inici:</th>
@@ -35,8 +63,8 @@
             @foreach($projectes as $projecte)
                 <tr style="cursor: pointer" onclick="window.location='{{route('projectes.show', [$projecte, $projecte->client->getId()])}}'">
                     <td>{{ $projecte->codi_projecte }}</td>
-                    <td>{{$projecte->client->getId()}}</td>
-                    <td>{{$projecte->gestor->getId()}}</td>
+                    <td>{{ $projecte->client->nom }}</td>
+                    <td>{{ $projecte->gestor->name }}</td>
                     <td>{{$projecte->nom}}</td>
                     <td>{{$projecte->descripcio}}</td>
                     <td>{{$projecte->data_inici}}</td>
@@ -70,7 +98,10 @@
             @endforeach
             </tbody>
         </table>
+
+        {{-- Paginacio --}}
+        <div class="d-flex justify-content-center">
+            {{ $projectes->links() }}
+        </div>
     </div>
 @endsection
-
-

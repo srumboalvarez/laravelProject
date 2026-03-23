@@ -18,28 +18,34 @@ class ProjecteController extends Controller
     }
 
     // LLISTA PROJECTES
-    public function index(){
+    public function index(Request $request){
         $user = Auth::user();
 
-        if ($user->isAdmin() || $user->isGestor()) {
-            $projectes = Projecte::with(['client', 'gestor'])->get();
+        $query = Projecte::with(['client', 'gestor']);
 
-        } elseif ($user->isDev()) {
-            $projectes = Projecte::with(['client', 'gestor'])
-                ->whereHas('desenvolupadors', function ($q) use ($user) {
-                    $q->where('users.id', $user->id);
-                })->get();
-
+        if ($user->isDev()) {
+            $query->whereHas('desenvolupadors', function ($q) use ($user) {
+                $q->where('users.id', $user->id);
+            });
         } elseif ($user->isClient()) {
-            $projectes = Projecte::with(['client', 'gestor'])
-                ->where('client_id', $user->client_id)
-                ->get();
-
-        } else {
-            $projectes = collect();
+            $query->where('client_id', $user->client_id);
+        } elseif (!$user->isAdmin() && !$user->isGestor()) {
+            $query->whereRaw('1=0');
         }
 
-        return view('projectes.index', compact('projectes'));
+        // Filtres
+        if ($request->filled('client_id')) {
+            $query->where('client_id', $request->client_id);
+        }
+        if ($request->filled('estat')) {
+            $query->where('estat', $request->estat);
+        }
+
+        $projectes = $query->paginate(10)->withQueryString();
+        $clients = Client::orderBy('nom')->get();
+        $estats = EstatsEnum::cases();
+
+        return view('projectes.index', compact('projectes', 'clients', 'estats'));
     }
 
     // DETALL PROJECTE

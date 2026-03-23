@@ -48,6 +48,7 @@ Route::middleware(['auth'])->group(function () {
 
         // COMENTARI
         Route::post('comentaris', [ComentariController::class, 'store'])->name('comentaris.store');
+        Route::delete('comentaris/{comentari}', [ComentariController::class, 'destroy'])->name('comentaris.destroy');
     });
 });
 
