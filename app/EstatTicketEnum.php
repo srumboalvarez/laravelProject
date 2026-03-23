@@ -5,6 +5,8 @@ namespace App;
 enum EstatTicketEnum:string
 {
     case NOU = 'NOU';
-    case OBERT = 'OBERT';
+    case ASSIGNAT = 'ASSIGNAT';
+    case EN_PROGRES = 'EN_PROGRES';
+    case EN_REVISIO = 'EN_REVISIO';
     case TANCAT = 'TANCAT';
 }

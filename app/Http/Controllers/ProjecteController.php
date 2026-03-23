@@ -118,4 +118,33 @@ class ProjecteController extends Controller
 
         return redirect()->route('projectes.index')->with('success', 'Projecte actualitzat');
     }
+
+    // AFEGIR DEV A EQUIP - Bloc A
+    public function addDev(Request $request, Projecte $projecte)
+    {
+        $this->authorize('update', $projecte);
+
+        $request->validate([
+            'developer_id' => ['required', 'exists:users,id'],
+        ]);
+
+        $dev = User::findOrFail($request->developer_id);
+        if (! $dev->isDev()) {
+            return back()->withErrors(['developer_id' => 'Només es poden afegir desenvolupadors a l\'equip.']);
+        }
+
+        $projecte->desenvolupadors()->syncWithoutDetaching([$dev->id]);
+
+        return back()->with('success', 'Desenvolupador afegit a l\'equip.');
+    }
+
+    // TREURE DEV DE L'EQUIP - Bloc A
+    public function removeDev(Projecte $projecte, User $user)
+    {
+        $this->authorize('update', $projecte);
+
+        $projecte->desenvolupadors()->detach($user->id);
+
+        return back()->with('success', 'Desenvolupador eliminat de l\'equip.');
+    }
 }

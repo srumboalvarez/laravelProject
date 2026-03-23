@@ -23,10 +23,11 @@ return new class extends Migration
             $table->date('data_tancament')->nullable();
             $table->enum('estat',[
                 'NOU',
-                'OBERT',
+                'ASSIGNAT',
+                'EN_PROGRES',
+                'EN_REVISIO',
                 'TANCAT',
             ])->default('NOU');
-
 
             // FK -> Projecte - Ticket
             $table->foreignId('projecte_id')
@@ -36,6 +37,16 @@ return new class extends Migration
             $table->foreignId('creador_id')
                 ->constrained('users')
                 ->onDelete('cascade');
+            // FK -> Ticket - User (desenvolupador assignat) - Bloc A
+            $table->foreignId('developer_id')
+                ->nullable()
+                ->constrained('users')
+                ->onDelete('set null');
+            // FK -> Ticket - Ticket (pare) - Bloc C
+            $table->foreignId('ticket_pare_id')
+                ->nullable()
+                ->constrained('tickets')
+                ->onDelete('set null');
 
             $table->timestamps();
         });

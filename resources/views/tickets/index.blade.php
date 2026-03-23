@@ -42,14 +42,22 @@
 
                     @switch($ticket->estat)
                         @case(\App\EstatTicketEnum::NOU)
-                            <td class="fw-bold text-success">{{ $ticket->estat }}</td>
+                            <td class="fw-bold text-secondary">{{ $ticket->estat->value }}</td>
                             @break
-                        @case(\App\EstatTicketEnum::OBERT)
-                            <td class="fw-bold text-info">{{ $ticket->estat }}</td>
+                        @case(\App\EstatTicketEnum::ASSIGNAT)
+                            <td class="fw-bold text-primary">{{ $ticket->estat->value }}</td>
+                            @break
+                        @case(\App\EstatTicketEnum::EN_PROGRES)
+                            <td class="fw-bold text-info">{{ $ticket->estat->value }}</td>
+                            @break
+                        @case(\App\EstatTicketEnum::EN_REVISIO)
+                            <td class="fw-bold text-warning">{{ $ticket->estat->value }}</td>
                             @break
                         @case(\App\EstatTicketEnum::TANCAT)
-                            <td class="fw-bold text-warning">{{ $ticket->estat }}</td>
+                            <td class="fw-bold text-success">{{ $ticket->estat->value }}</td>
                             @break
+                        @default
+                            <td>{{ $ticket->estat->value }}</td>
                     @endswitch
                     <td>{{ $ticket->hores_estimades }}</td>
                     <td>{{ $ticket->hores_reals }}</td>
